@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { KOMODITAS, LAHAN, PERTANIAN_DUMMY } from "@/data/pertanian";
 import { closeBtn, panel, panelHead } from "./ui";
+import MinimizeButton from "./MinimizeButton";
 
 const fmt = (n) => n.toLocaleString("id-ID");
 
@@ -12,15 +13,16 @@ const sectionTitle = "mb-2 text-xs font-bold tracking-wide text-slate-500 upperc
 //   Kategori : Lahan Sawah, Lahan Nonsawah, Komoditas Pertanian
 //   Output   : Peta Persebaran Lahan, Informasi Komoditas, Dashboard Statistik Luas Lahan Pertanian
 // initialKomoditasId: komoditas yang langsung dibuka detailnya (mis. dipilih dari pencarian).
-export default function PertanianPanel({ layerOn, onToggleLayer, available, onOpenStat, onClose, initialKomoditasId = null }) {
+export default function PertanianPanel({ layerOn, onToggleLayer, available, onOpenStat, onClose, onMinimize, initialKomoditasId = null }) {
   const [komoditasId, setKomoditasId] = useState(initialKomoditasId);
   const komoditas = KOMODITAS.find((k) => k.id === komoditasId) ?? null;
 
   return (
     <aside className={panel}>
       <div className={panelHead}>
-        <h2 className="flex items-center gap-2.5 text-center text-[17px] font-bold">
-          <span className="grid size-7 flex-none place-items-center rounded-[7px] bg-link">
+        <MinimizeButton onClick={onMinimize} />
+        <h2 className="flex items-center gap-2.5 text-center font-serif text-xl font-bold text-brand-dark">
+          <span className="grid size-7 flex-none place-items-center rounded-[7px] bg-brand">
             <svg className="size-4 fill-none stroke-white stroke-2" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 22V9M12 9c0-3 2-5 5-5 0 3-2 5-5 5zM12 13c0-3-2-5-5-5 0 3 2 5 5 5zM12 17c0-3 2-5 5-5 0 3-2 5-5 5z" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

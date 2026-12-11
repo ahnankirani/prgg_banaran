@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ALL_ID, SERIES_COLORS, STATISTIK_DUMMY, SUBJECTS, YEARS } from "@/data/statistik";
+import { ALL_ID, SERIES_COLORS, STATISTIK_DUMMY, YEARS } from "@/data/statistik";
 import LineChart from "./LineChart";
 import StatTable from "./StatTable";
 
@@ -185,9 +185,9 @@ function AllView({ subjects, selected, toggle, onClear, view }) {
 export default function StatistikModal({
   initialId,
   onClose,
-  subjects = SUBJECTS,
+  subjects,
   defaultSelected = DEFAULT_SELECTED,
-  label = "Statistik kependudukan",
+  label = "Statistik",
 }) {
   const [subjectId, setSubjectId] = useState(initialId ?? ALL_ID);
   const [view, setView] = useState("grafik");

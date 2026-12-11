@@ -1,5 +1,6 @@
 // Lapisan peta untuk Legenda. Setiap layer dimuat dari file GeoJSON di /public/geojson/.
 // Selama file belum ada, toggle ditampilkan nonaktif ("belum ada data"); begitu file ada, otomatis aktif.
+// satStyle (opsional): gaya berkontras tinggi yang dipakai saat peta dasar satelit aktif.
 // Data HARUS berkoordinat WGS84 (EPSG:4326). Urutan array = urutan tumpukan (yang bawah tampil paling atas).
 //   defaultOn: true  -> langsung tampil saat halaman dibuka (jika file ada)
 
@@ -12,6 +13,7 @@ export const LAYERS = [
     dashed: true,
     defaultOn: true,
     style: { color: "#5b6b8c", weight: 3, dashArray: "8 6", fill: true, fillOpacity: 0 },
+    satStyle: { color: "#ffe600", weight: 3.5, dashArray: "8 6", fill: true, fillOpacity: 0 },
   },
   {
     id: "pdk",
@@ -21,6 +23,7 @@ export const LAYERS = [
     dashed: true,
     defaultOn: true,
     style: { color: "#d9a900", weight: 2, dashArray: "4 4", fill: true, fillOpacity: 0 },
+    satStyle: { color: "#ffffff", weight: 2.5, dashArray: "4 4", fill: true, fillOpacity: 0 },
   },
   {
     id: "ju",
@@ -28,6 +31,7 @@ export const LAYERS = [
     url: "/geojson/jalan-utama.geojson",
     color: "#f0603c",
     style: { color: "#f0603c", weight: 5 },
+    satStyle: { color: "#ff9d5c", weight: 5 },
   },
   {
     id: "jl",
@@ -35,6 +39,7 @@ export const LAYERS = [
     url: "/geojson/jalan-lokal.geojson",
     color: "#9aa6bd",
     style: { color: "#9aa6bd", weight: 3 },
+    satStyle: { color: "#f1f3f8", weight: 3 },
   },
   {
     id: "sg",
@@ -42,6 +47,7 @@ export const LAYERS = [
     url: "/geojson/sungai.geojson",
     color: "#0d5cff",
     style: { color: "#2f7bff", weight: 4, opacity: 0.85 },
+    satStyle: { color: "#38d9ff", weight: 4, opacity: 0.95 },
   },
   // Peta persebaran lahan pertanian. Otomatis dinyalakan saat tab "Pertanian" dibuka.
   // File saat ini hanya CONTOH (dummy), ganti dengan GeoJSON asli.

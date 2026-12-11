@@ -2,10 +2,11 @@
 
 import { categoryColor } from "@/data/places";
 import { closeBtn, panel, panelHead } from "./ui";
+import MinimizeButton from "./MinimizeButton";
 
 const isHttp = (u) => typeof u === "string" && /^https?:\/\//i.test(u);
 
-export default function DetailPanel({ place, onClose }) {
+export default function DetailPanel({ place, onClose, onMinimize }) {
   const rows = [
     ["Alamat", place.alamat],
     ["Jenis", place.jenis],
@@ -16,7 +17,8 @@ export default function DetailPanel({ place, onClose }) {
   return (
     <aside className={panel}>
       <div className={panelHead}>
-        <h2 className="text-center text-[17px] font-bold">{place.nama.toUpperCase()}</h2>
+        <MinimizeButton onClick={onMinimize} />
+        <h2 className="text-center font-serif text-xl font-bold text-brand-dark">{place.nama.toUpperCase()}</h2>
         <button type="button" className={closeBtn} onClick={onClose} aria-label="Tutup">
           &times;
         </button>

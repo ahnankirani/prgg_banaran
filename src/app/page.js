@@ -1,13 +1,7 @@
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-
-const STATS = [
-  { label: "Jumlah Penduduk", value: "1000" },
-  { label: "Kepala Keluarga", value: "1000" },
-  { label: "Luas Wilayah", value: "1000" },
-  { label: "Jumlah Padukuhan", value: "1000" },
-];
+import PendudukChart from "@/components/PendudukChart";
 
 // Gambar diambil dari /public/images/. Jika file belum ada, gradient dipakai sebagai cadangan.
 const PRODUK = [
@@ -67,14 +61,6 @@ export default function Home() {
         <h2 className="pt-[180px] font-serif text-[72px] font-bold [text-shadow:0_2px_10px_rgba(0,0,0,.2)] max-[700px]:px-4 max-[700px]:pt-[70px] max-[700px]:pb-6 max-[700px]:text-[40px]">
           Kalurahan Banaran
         </h2>
-        <div className="absolute inset-x-[72px] top-[456px] grid grid-cols-4 gap-10 max-[1100px]:inset-x-6 max-[1100px]:gap-4 max-[700px]:static max-[700px]:grid-cols-2 max-[700px]:gap-3 max-[700px]:px-4">
-          {STATS.map((s) => (
-            <div key={s.label} className="rounded-lg bg-brand-soft px-4 pt-3 pb-2.5 text-center shadow-[0_4px_10px_rgba(0,0,0,.15)]">
-              <h3 className="font-serif text-2xl font-semibold text-[#444] max-[700px]:text-base">{s.label}</h3>
-              <p className="mt-1 text-[32px] font-bold text-brand-dark max-[700px]:text-2xl">{s.value}</p>
-            </div>
-          ))}
-        </div>
       </section>
 
       {/* Lokasi */}
@@ -104,8 +90,10 @@ export default function Home() {
         </div>
       </section>
 
+      <PendudukChart />
+
       {/* Produk unggulan */}
-      <section className="mx-auto mt-[139px] w-[calc(100%-32px)] max-w-[1384px] rounded-[32px] bg-white px-12 pt-14 pb-[72px] max-[700px]:mt-12 max-[700px]:px-4 max-[700px]:py-8">
+      <section className="mx-auto mt-10 w-[calc(100%-32px)] max-w-[1384px] rounded-[32px] bg-white px-12 pt-14 pb-[72px] max-[700px]:mt-8 max-[700px]:px-4 max-[700px]:py-8">
         <h2 className="mb-6 pl-2.5 text-[40px] font-bold text-[#4a4d57]">Produk Unggulan</h2>
         <div className="grid grid-cols-4 gap-8 max-[1100px]:grid-cols-2 max-[700px]:grid-cols-1">
           {PRODUK.map((p) => (

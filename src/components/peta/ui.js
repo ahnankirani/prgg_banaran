@@ -2,14 +2,19 @@
 
 export const overlay = "absolute z-[1000]";
 
+// Sidebar: mengisi pembungkusnya (lebar tetap, setinggi peta) dan isinya bisa di-scroll sendiri,
+// sehingga daftar yang panjang tidak membuat peta ikut memanjang. Di layar kecil pindah ke bawah peta.
 export const panel =
-  "absolute z-[1100] top-4 right-4 max-h-[calc(100%-32px)] w-80 overflow-y-auto rounded-[18px] bg-white p-4 shadow-peta " +
-  "max-[820px]:top-auto max-[820px]:bottom-4 max-[820px]:max-h-[55%] max-[820px]:w-[calc(100%-32px)]";
+  "absolute inset-0 z-[1100] overflow-y-auto border-l border-[#e3e7ee] bg-white p-5 " +
+  "max-[820px]:border-t max-[820px]:border-l-0";
 
 export const panelHead = "relative mb-3 flex min-h-[30px] items-center justify-center px-8";
 
 export const closeBtn =
   "absolute top-1/2 right-0 size-7 -translate-y-1/2 cursor-pointer text-[22px] leading-none text-[#222]";
+
+export const minBtn =
+  "absolute top-1/2 left-0 grid size-7 -translate-y-1/2 cursor-pointer place-items-center rounded-md text-[#222] hover:bg-soft";
 
 export const chip = (on) =>
   `cursor-pointer whitespace-nowrap rounded-full px-5 py-1.5 text-sm font-medium text-[#111] shadow-peta ${
