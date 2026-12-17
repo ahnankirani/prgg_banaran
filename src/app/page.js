@@ -3,13 +3,12 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PendudukChart from "@/components/PendudukChart";
 
-// Gambar diambil dari /public/images/. Jika file belum ada, gradient dipakai sebagai cadangan.
+// Gambar diambil dari /public/images/. Isi img: null jika foto belum ada, kartu akan menampilkan ikon foto (icon-photo.png).
 const PRODUK = [
   {
     kategori: "Wisata",
     nama: "Pantai Trisik",
     img: "pantai-trisik.jpg",
-    fallback: "linear-gradient(180deg,#2a4f8f 0%,#f08a2c 55%,#e6572a 70%,#2c3b52 100%)",
     deskripsi:
       "Pantai Trisik terletak di arah tenggara Kulon Progo tepatnya di Banaran, Galur. Pantai Trisik merupakan pantai yang landai berupa hamparan pasir hitam.",
   },
@@ -17,7 +16,6 @@ const PRODUK = [
     kategori: "Pertanian",
     nama: "Konservasi Mangrove",
     img: "mangrove.jpg",
-    fallback: "linear-gradient(180deg,#3a8de0 0%,#7fc1f0 40%,#2a8a3a 55%,#1d4fa8 100%)",
     deskripsi:
       "Kawasan konservasi mangrove Banaran terletak di Kalurahan/Desa Banaran, Kapanewon Galur, Kabupaten Kulon Progo, di sekitar wilayah muara Sungai Progo",
   },
@@ -25,15 +23,13 @@ const PRODUK = [
     kategori: "Ekonomi Kreatif",
     nama: "Lele Asap",
     img: "lele-asap.jpg",
-    fallback: "linear-gradient(135deg,#2f5a2e,#7d5a2c 60%,#3d2a18)",
     deskripsi:
       "Kampung Lele Asap Banaran adalah sentra kuliner tradisional dan wisata olahan lele asap yang terletak di Padukuhan Jati, Kalurahan Banaran, Kapanewon Galur",
   },
   {
     kategori: "Ekonomi Kreatif",
     nama: "Batik Tulis",
-    img: "batik-tulis.jpg",
-    fallback: "linear-gradient(135deg,#5b2a6b,#c9a46a 60%,#f1e4c6)",
+    img: null, // foto belum ada -> ikon foto
     deskripsi:
       "Batik Tulis Banaran merupakan salah satu produk kerajinan batik khas yang berkembang di Dusun Banaran, Kalurahan Banaran, Kapanewon Galur, Kabupaten Kulon Progo,",
   },
@@ -98,12 +94,23 @@ export default function Home() {
         <div className="grid grid-cols-4 gap-8 max-[1100px]:grid-cols-2 max-[700px]:grid-cols-1">
           {PRODUK.map((p) => (
             <article key={p.nama} className="flex flex-col rounded-[28px] bg-card px-[33px] pt-10 pb-7">
-              <div
-                role="img"
-                aria-label={p.nama}
-                className="aspect-[234/177] w-full rounded-[2px] bg-cover bg-center"
-                style={{ backgroundImage: `url(/images/${p.img}), ${p.fallback}` }}
-              />
+              {p.img ? (
+                <div
+                  role="img"
+                  aria-label={p.nama}
+                  className="aspect-[234/177] w-full rounded-[2px] bg-cover bg-center"
+                  style={{ backgroundImage: `url(/images/${p.img})` }}
+                />
+              ) : (
+                <div
+                  role="img"
+                  aria-label={`Foto ${p.nama} belum tersedia`}
+                  className="grid aspect-[234/177] w-full place-items-center rounded-[2px] bg-[#e3e8f0]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/images/icon-photo.png" alt="" className="size-1/4 opacity-40 mix-blend-multiply" />
+                </div>
+              )}
               <div className="flex flex-1 flex-col px-[3px]">
                 <div className="mt-3 mb-2 text-lg font-medium text-link">{p.kategori}</div>
                 <h3 className="mb-1.5 text-lg font-medium">{p.nama}</h3>
