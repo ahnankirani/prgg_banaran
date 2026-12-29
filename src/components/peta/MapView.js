@@ -95,13 +95,13 @@ const fmt = (n) => n.toLocaleString("id-ID");
 
 // Gelembung sebaran penduduk: gaya sama dengan klaster (cincin + angka). Cincin = porsi laki-laki (biru) / perempuan (merah muda).
 function gelembungIcon(L, s, terbesar) {
-  const ukuran = Math.round(40 + 28 * Math.sqrt(s.total / terbesar));
+  const ukuran = Math.round(34 + 14 * Math.sqrt(s.total / terbesar));
   const pL = s.total ? (s.laki / s.total) * 100 : 50;
-  const ring = `width:${ukuran}px;height:${ukuran}px;border-radius:50%;padding:5px;box-sizing:border-box;background:conic-gradient(#2a6fb0 0 ${pL}%,#e0709a ${pL}% 100%);box-shadow:0 1px 6px rgba(0,0,0,.45)`;
-  const inner = "width:100%;height:100%;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;font:700 13px sans-serif;color:#0f2552";
+  const ring = `width:${ukuran}px;height:${ukuran}px;border-radius:50%;padding:4px;box-sizing:border-box;background:conic-gradient(#2a6fb0 0 ${pL}%,#e0709a ${pL}% 100%);box-shadow:0 1px 6px rgba(0,0,0,.45)`;
+  const inner = "width:100%;height:100%;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font:700 11px sans-serif;color:#0f2552";
   return L.divIcon({
     className: "",
-    html: `<div style="${ring}"><div style="${inner}"><span style="font:600 9px sans-serif;color:#5b6b85">${s.no}</span>${fmt(s.total)}</div></div>`,
+    html: `<div style="${ring}"><div style="${inner}"><span style="font:600 8px sans-serif;color:#5b6b85">${s.no}</span>${fmt(s.total)}</div></div>`,
     iconSize: [ukuran, ukuran],
   });
 }
@@ -133,7 +133,7 @@ export default function MapView({ fullscreen = false, onToggleFullscreen, places
       map.createPane("labels");
       map.getPane("labels").style.zIndex = 450;
       map.getPane("labels").style.pointerEvents = "none";
-      map.createPane("sebaran").style.zIndex = 650;
+      map.createPane("sebaran").style.zIndex = 640; // di bawah tooltip (650) agar tulisan tidak tertutup
       const group = L.markerClusterGroup({
         showCoverageOnHover: false,
         maxClusterRadius: 45,
@@ -271,7 +271,7 @@ export default function MapView({ fullscreen = false, onToggleFullscreen, places
             const pos = s && titikTengah(f.geometry);
             if (!pos) return;
             const m = ctx.L.marker(pos, { icon: gelembungIcon(ctx.L, s, terbesar), pane: "sebaran", title: s.label });
-            m.bindTooltip(`<b>Padukuhan ${s.label}</b><br>${fmt(s.total)} jiwa<br>Laki-laki ${fmt(s.laki)} · Perempuan ${fmt(s.perempuan)}`, { direction: "top", offset: [0, -8] });
+            m.bindTooltip(`<b>Padukuhan ${s.label}</b><br>${fmt(s.total)} jiwa<br>Laki-laki ${fmt(s.laki)} · Perempuan ${fmt(s.perempuan)}`, { direction: "top", offset: [0, -Math.round(m.options.icon.options.iconSize[1] / 2)] });
             group.addLayer(m);
           });
           ctx.sebaran = group;
