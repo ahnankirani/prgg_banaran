@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { PADUKUHAN_LABELS } from "@/data/padukuhan";
 
 // Memeriksa & merapikan data kiriman dashboard sebelum disimpan.
 // Foto baru dikirim sebagai data URL JPEG; di sini dipisahkan menjadi file.
@@ -52,6 +53,8 @@ function tempat(data, foto, { prefix }) {
     cek((lat === null) === (lng === null), `Latitude dan longitude "${nama}" harus diisi dua-duanya atau kosong.`);
     const sumber = opsional(p.sumber, "Sumber");
     cek(!sumber || /^https?:\/\//i.test(sumber), `Sumber "${nama}" harus diawali http:// atau https://.`);
+    const padukuhan = opsional(p.padukuhan, "Padukuhan");
+    cek(!padukuhan || PADUKUHAN_LABELS.includes(padukuhan), `Padukuhan "${nama}" tidak dikenal. Pilih dari daftar.`);
     // Spread menjaga kolom lain yang tidak ada di form (mis. status).
     return {
       ...p,
@@ -59,6 +62,7 @@ function tempat(data, foto, { prefix }) {
       kategori: teks(p.kategori, `Kategori "${nama}"`, true),
       nama,
       alamat: teks(p.alamat, "Alamat"),
+      padukuhan,
       lat,
       lng,
       deskripsi: teks(p.deskripsi, "Deskripsi"),

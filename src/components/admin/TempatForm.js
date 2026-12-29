@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FiPlus, FiTrash2 } from "react-icons/fi";
 import { Field, Foto } from "./fields";
+import { PADUKUHAN } from "@/data/padukuhan";
 import { btn, btnHapus, input, kartu } from "./ui";
 
 export default function TempatForm({ data, onChange, pratinjau }) {
@@ -15,7 +16,7 @@ export default function TempatForm({ data, onChange, pratinjau }) {
   const tambah = () => {
     setCari("");
     setPilih(data.length);
-    onChange([...data, { id: null, kategori: kategori[0] ?? "", nama: "", alamat: "", lat: "", lng: "", deskripsi: "" }]);
+    onChange([...data, { id: null, kategori: kategori[0] ?? "", nama: "", alamat: "", padukuhan: "", lat: "", lng: "", deskripsi: "" }]);
   };
   const hapus = () => {
     if (!window.confirm(`Hapus "${item?.nama || "tempat baru"}"?`)) return;
@@ -71,6 +72,17 @@ export default function TempatForm({ data, onChange, pratinjau }) {
           {"jenis" in item && <Field label="Jenis" value={item.jenis} onChange={set("jenis")} />}
           <Field label="Kontak" value={item.kontak} onChange={set("kontak")} />
           <Field label="Alamat" value={item.alamat} onChange={set("alamat")} className="sm:col-span-2" />
+          <label className="block text-sm font-semibold sm:col-span-2">
+            Padukuhan
+            <select className={input} value={item.padukuhan ?? ""} onChange={(e) => set("padukuhan")(e.target.value)}>
+              <option value="">(belum ditentukan)</option>
+              {PADUKUHAN.map((p) => (
+                <option key={p.label} value={p.label}>
+                  {p.label}
+                </option>
+              ))}
+            </select>
+          </label>
           <Field label="Latitude" value={item.lat} onChange={set("lat")} inputMode="decimal" placeholder="-7.96" />
           <Field label="Longitude" value={item.lng} onChange={set("lng")} inputMode="decimal" placeholder="110.22" />
           <Field label="Deskripsi" value={item.deskripsi} onChange={set("deskripsi")} area className="sm:col-span-2" />

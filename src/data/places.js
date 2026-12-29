@@ -28,6 +28,7 @@ export const PLACES = places.map((p) => ({
   sub: p.sub,
   jenis: p.jenis ?? null,
   alamat: p.alamat,
+  padukuhan: p.padukuhan ?? null,
   lat: p.lat ?? null,
   lng: p.lng ?? null,
   deskripsi: p.deskripsi,

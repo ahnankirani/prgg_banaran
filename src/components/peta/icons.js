@@ -1,12 +1,13 @@
 "use client";
 
-import { LuBuilding2, LuPlane, LuSearch, LuStore, LuUsers, LuWheat } from "react-icons/lu";
+import { LuBuilding2, LuMapPinned, LuPlane, LuSearch, LuStore, LuUsers, LuWheat } from "react-icons/lu";
 
 // Ikon kategori (react-icons, set Lucide). Dipakai di sidebar yang terbuka dan di rel ikon saat sidebar dilipat.
 const ICONS = {
   "Ekonomi Kreatif": LuStore,
   Pariwisata: LuPlane,
   "Fasilitas Umum": LuBuilding2,
+  Padukuhan: LuMapPinned,
   Kependudukan: LuUsers,
   Pertanian: LuWheat,
   Cari: LuSearch,

@@ -9,6 +9,7 @@ const isHttp = (u) => typeof u === "string" && /^https?:\/\//i.test(u);
 export default function DetailPanel({ place, onClose, onMinimize }) {
   const rows = [
     ["Alamat", place.alamat],
+    ["Padukuhan", place.padukuhan],
     ["Jenis", place.jenis],
     ["Fasilitas", place.fasilitas],
     ["Kontak", place.kontak],

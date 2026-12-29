@@ -9,6 +9,8 @@ import MapView from "./MapView";
 import Legend from "./Legend";
 import KependudukanPanel from "./KependudukanPanel";
 import PertanianPanel from "./PertanianPanel";
+import PadukuhanPanel from "./PadukuhanPanel";
+import { cocokPadukuhan } from "@/data/padukuhan";
 import StatistikModal from "@/components/statistik/StatistikModal";
 import { KEPENDUDUKAN as STAT_SUBJECTS } from "@/data/kependudukan";
 import KependudukanModal from "@/components/statistik/KependudukanModal";
@@ -21,6 +23,8 @@ import Rail from "./Rail";
 const KEPENDUDUKAN = "Kependudukan";
 // Tab Pertanian: lahan sawah & nonsawah ditampilkan sebagai lapisan peta (bukan titik), plus komoditas & statistik.
 const PERTANIAN = "Pertanian";
+// Tab Padukuhan: rekap jumlah titik per padukuhan; memilih satu padukuhan menyaring titik di peta.
+const PADUKUHAN_TAB = "Padukuhan";
 const LAHAN_LAYERS = ["sawah", "nonsawah"];
 const NO_FOCUS = [];
 // Urutan menu sidebar & rel ikon. marker = filter titik di peta (boleh banyak); special = membuka panel data.
@@ -28,6 +32,7 @@ const MENU = [
   { name: "Ekonomi Kreatif", kind: "marker" },
   { name: "Pariwisata", kind: "marker" },
   { name: "Fasilitas Umum", kind: "marker" },
+  { name: PADUKUHAN_TAB, kind: "special" },
   { name: PERTANIAN, kind: "special" },
   { name: KEPENDUDUKAN, kind: "special" },
 ];
@@ -37,6 +42,7 @@ export default function PetaApp() {
   const [cat, setCat] = useState(null);
   const [cats, setCats] = useState([]); // kategori marker yang dipilih (boleh lebih dari satu; kosong = semua)
   const [selectedId, setSelectedId] = useState(null);
+  const [pdk, setPdk] = useState(null); // filter padukuhan: null = semua, atau label padukuhan / penanda "belum ditentukan"
   const [statId, setStatId] = useState(null); // topik statistik yang sedang dibuka (jendela besar)
   const [pertStatOpen, setPertStatOpen] = useState(false); // dashboard statistik luas lahan pertanian
   const [pertInit, setPertInit] = useState({ id: null, n: 0 }); // komoditas yang dibuka dari pencarian (n = pemicu remount)
@@ -91,9 +97,13 @@ export default function PetaApp() {
   const visible = useMemo(
     () =>
       PLACES.filter(
-        (p) => p.lat != null && cat !== PERTANIAN && (cats.length === 0 || cats.includes(p.cat)),
+        (p) =>
+          p.lat != null &&
+          cat !== PERTANIAN &&
+          (cats.length === 0 || cats.includes(p.cat)) &&
+          cocokPadukuhan(p, pdk),
       ),
-    [cat, cats],
+    [cat, cats, pdk],
   );
 
   // Panel samping yang sedang aktif & apakah disembunyikan (berganti kategori/titik otomatis menampilkannya lagi).
@@ -227,9 +237,14 @@ export default function PetaApp() {
             selectedCats={cats}
             onPick={pickMenu}
             onClearCats={() => setCats([])}
+            pdk={pdk}
+            onClearPdk={() => setPdk(null)}
             onSelectItem={selectItem}
             onMinimize={minimizePanel}
           />
+        )}
+        {cat === PADUKUHAN_TAB && !selected && (
+          <PadukuhanPanel pdk={pdk} onPick={setPdk} onClose={closeCat} onMinimize={minimizePanel} />
         )}
         {cat === KEPENDUDUKAN && !selected && <KependudukanPanel onClose={closeCat} onMinimize={minimizePanel} onOpen={setStatId} />}
         {cat === PERTANIAN && !selected && (

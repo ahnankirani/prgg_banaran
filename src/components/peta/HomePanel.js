@@ -4,6 +4,7 @@ import { useState } from "react";
 import { PLACES, categoryColor } from "@/data/places";
 import { KOMODITAS, LAHAN } from "@/data/pertanian";
 import { KEPENDUDUKAN } from "@/data/kependudukan";
+import { TANPA_PADUKUHAN, cocokPadukuhan } from "@/data/padukuhan";
 import { panel, panelHead, searchIcon } from "./ui";
 import MinimizeButton from "./MinimizeButton";
 import CategoryIcon from "./icons";
@@ -53,13 +54,15 @@ export default function HomePanel({
   selectedCats,
   onPick,
   onClearCats,
+  pdk,
+  onClearPdk,
   onSelectItem,
   onMinimize,
 }) {
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
   const listed = PLACES.filter(
-    (p) => p.lat != null && selectedCats.includes(p.cat),
+    (p) => p.lat != null && selectedCats.includes(p.cat) && cocokPadukuhan(p, pdk),
   );
   const rows = q
     ? ITEMS.filter((it) =>
@@ -164,6 +167,21 @@ export default function HomePanel({
               );
             })}
           </div>
+          {pdk && (
+            <p className="mt-2.5 flex items-center justify-between gap-2 rounded-md bg-brand-soft px-3 py-1.5 text-xs text-brand-dark">
+              <span>
+                Peta disaring: padukuhan{" "}
+                <strong>{pdk === TANPA_PADUKUHAN ? "belum ditentukan" : pdk}</strong>
+              </span>
+              <button
+                type="button"
+                onClick={onClearPdk}
+                className="cursor-pointer font-semibold text-brand hover:underline"
+              >
+                Hapus
+              </button>
+            </p>
+          )}
           {selectedCats.length > 0 && (
             <p className="mt-2.5 flex items-center justify-between text-xs text-muted">
               <span>Menampilkan {listed.length} tempat</span>
