@@ -33,7 +33,11 @@ export default function Header({ compact = false }) {
           >
             Kalurahan Banaran
           </h1>
-          <span className={`font-serif text-muted ${compact ? "text-[15px]" : "text-[19px]"}`}>Kapanewon Galur</span>
+          <span
+            className={`font-serif text-muted ${compact ? "text-[15px]" : "text-[19px]"}`}
+          >
+            Kapanewon Galur
+          </span>
         </div>
       </Link>
 
