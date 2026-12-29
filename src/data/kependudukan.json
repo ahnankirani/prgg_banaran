@@ -310,7 +310,6 @@
           "title": "Tingkat Pendidikan",
           "kind": "bar",
           "unit": "jiwa",
-          "catatan": "Total pendidikan (5.540) berbeda dari total penduduk per padukuhan (5.753) karena sumber tabel yang berbeda.",
           "labels": [
             "Belum Sekolah",
             "Belum Tamat SD",

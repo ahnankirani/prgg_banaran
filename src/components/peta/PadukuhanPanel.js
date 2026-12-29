@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { CATEGORIES, PLACES } from "@/data/places";
 import { PADUKUHAN, TANPA_PADUKUHAN, cocokPadukuhan } from "@/data/padukuhan";
+import { SEBARAN_JUMLAH, SEBARAN_TAHUN } from "@/data/sebaran";
 import { closeBtn, panel, panelHead } from "./ui";
 import MinimizeButton from "./MinimizeButton";
 import CategoryIcon from "./icons";
@@ -10,7 +11,14 @@ import CategoryIcon from "./icons";
 const TITIK = PLACES.filter((p) => p.lat != null);
 
 // Sebaran potensi (titik di peta) per padukuhan. Klik satu baris untuk menampilkan hanya titik padukuhan itu.
-export default function PadukuhanPanel({ pdk, onPick, onClose, onMinimize }) {
+export default function PadukuhanPanel({
+  pdk,
+  onPick,
+  sebaran,
+  onSebaran,
+  onClose,
+  onMinimize,
+}) {
   const baris = useMemo(() => {
     const kunci = [
       ...PADUKUHAN.map((p) => ({ key: p.label, label: p.label })),
@@ -56,6 +64,42 @@ export default function PadukuhanPanel({ pdk, onPick, onClose, onMinimize }) {
         >
           &times;
         </button>
+      </div>
+
+      <div className="mb-4 rounded-lg bg-white px-3 py-2.5 shadow-[0_1px_5px_rgba(0,0,0,.18)]">
+        <label className="flex cursor-pointer items-start gap-2.5 text-[13px] font-medium">
+          <input
+            type="checkbox"
+            className="mt-0.5 size-4 cursor-pointer accent-brand"
+            checked={sebaran}
+            onChange={(e) => onSebaran(e.target.checked)}
+          />
+          <span>
+            Sebaran penduduk per padukuhan
+            <span className="block text-xs font-normal text-[#555]"></span>
+          </span>
+        </label>
+        {sebaran && (
+          <ul
+            className="mt-2 flex gap-x-4 text-xs text-[#444]"
+            aria-label="Keterangan cincin"
+          >
+            <li className="flex items-center gap-1.5">
+              <span
+                className="size-2.5 rounded-full bg-[#2a6fb0]"
+                aria-hidden="true"
+              />
+              Laki-laki
+            </li>
+            <li className="flex items-center gap-1.5">
+              <span
+                className="size-2.5 rounded-full bg-[#e0709a]"
+                aria-hidden="true"
+              />
+              Perempuan
+            </li>
+          </ul>
+        )}
       </div>
 
       <p className="mb-3 text-[13px] leading-snug text-[#444]">

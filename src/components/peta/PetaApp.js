@@ -25,6 +25,7 @@ const PERTANIAN = "Pertanian";
 const PADUKUHAN_TAB = "Padukuhan";
 const LAHAN_LAYERS = ["sawah"];
 const NO_FOCUS = [];
+const NO_PLACES = [];
 // Urutan menu sidebar & rel ikon. marker = filter titik di peta (boleh banyak); special = membuka panel data.
 const MENU = [
   { name: "Ekonomi Kreatif", kind: "marker" },
@@ -40,6 +41,7 @@ export default function PetaApp() {
   const [cats, setCats] = useState([]); // kategori marker yang dipilih (boleh lebih dari satu; kosong = semua)
   const [selectedId, setSelectedId] = useState(null);
   const [pdk, setPdk] = useState(null); // filter padukuhan: null = semua, atau label padukuhan / penanda "belum ditentukan"
+  const [sebaranOn, setSebaranOn] = useState(false); // gelembung jumlah penduduk per padukuhan (hanya saat tab Padukuhan terbuka)
   const [statId, setStatId] = useState(null); // topik statistik yang sedang dibuka (jendela besar)
   const [layerOn, setLayerOn] = useState({});
   const [available, setAvailable] = useState({});
@@ -100,6 +102,9 @@ export default function PetaApp() {
       ),
     [cat, cats, pdk],
   );
+
+  // Saat gelembung penduduk tampil, pin titik potensi disembunyikan agar peta tidak penuh.
+  const sebaran = sebaranOn && cat === PADUKUHAN_TAB && !selected;
 
   // Panel samping yang sedang aktif & apakah disembunyikan (berganti kategori/titik otomatis menampilkannya lagi).
   const panelKey = selectedId ? "d:" + selectedId : cat ? "c:" + cat : "home";
@@ -190,7 +195,8 @@ export default function PetaApp() {
       <MapView
         fullscreen={fsMode !== null}
         onToggleFullscreen={toggleFullscreen}
-        places={visible}
+        places={sebaran ? NO_PLACES : visible}
+        sebaran={sebaran}
         selected={selected}
         onSelect={select}
         layerOn={layerOn}
@@ -237,7 +243,14 @@ export default function PetaApp() {
           />
         )}
         {cat === PADUKUHAN_TAB && !selected && (
-          <PadukuhanPanel pdk={pdk} onPick={setPdk} onClose={closeCat} onMinimize={minimizePanel} />
+          <PadukuhanPanel
+            pdk={pdk}
+            onPick={setPdk}
+            sebaran={sebaranOn}
+            onSebaran={setSebaranOn}
+            onClose={closeCat}
+            onMinimize={minimizePanel}
+          />
         )}
         {cat === KEPENDUDUKAN && !selected && <KependudukanPanel onClose={closeCat} onMinimize={minimizePanel} onOpen={setStatId} />}
         {cat === PERTANIAN && !selected && (
