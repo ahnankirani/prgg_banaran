@@ -19,14 +19,24 @@ export default function PadukuhanPanel({ pdk, onPick, onClose, onMinimize }) {
     return kunci.map((k) => {
       const perKategori = CATEGORIES.map((c) => ({
         ...c,
-        n: TITIK.filter((p) => p.cat === c.name && cocokPadukuhan(p, k.key)).length,
+        n: TITIK.filter((p) => p.cat === c.name && cocokPadukuhan(p, k.key))
+          .length,
       }));
-      return { ...k, perKategori, total: perKategori.reduce((s, c) => s + c.n, 0) };
+      return {
+        ...k,
+        perKategori,
+        total: perKategori.reduce((s, c) => s + c.n, 0),
+      };
     });
   }, []);
   // Skala batang mengikuti padukuhan terbanyak; baris "Belum ditentukan" (biasanya jauh lebih besar) dipotong di 100%.
-  const terbesar = Math.max(1, ...baris.filter((b) => b.key !== TANPA_PADUKUHAN).map((b) => b.total));
-  const bertanda = baris.filter((b) => b.key !== TANPA_PADUKUHAN).reduce((s, b) => s + b.total, 0);
+  const terbesar = Math.max(
+    1,
+    ...baris.filter((b) => b.key !== TANPA_PADUKUHAN).map((b) => b.total),
+  );
+  const bertanda = baris
+    .filter((b) => b.key !== TANPA_PADUKUHAN)
+    .reduce((s, b) => s + b.total, 0);
 
   return (
     <aside className={panel}>
@@ -38,25 +48,42 @@ export default function PadukuhanPanel({ pdk, onPick, onClose, onMinimize }) {
           </span>
           Padukuhan
         </h2>
-        <button type="button" className={closeBtn} onClick={onClose} aria-label="Tutup">
+        <button
+          type="button"
+          className={closeBtn}
+          onClick={onClose}
+          aria-label="Tutup"
+        >
           &times;
         </button>
       </div>
 
       <p className="mb-3 text-[13px] leading-snug text-[#444]">
-        Jumlah potensi (titik di peta) di tiap padukuhan. Klik satu padukuhan untuk menampilkan titiknya saja.
+        Jumlah potensi (titik di peta) di tiap padukuhan. Klik satu padukuhan
+        untuk menampilkan titiknya saja.
       </p>
 
-      <ul className="mb-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#444]" aria-label="Keterangan warna">
+      <ul
+        className="mb-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#444]"
+        aria-label="Keterangan warna"
+      >
         {CATEGORIES.map((c) => (
           <li key={c.name} className="flex items-center gap-1.5">
-            <span className="size-2.5 rounded-full" style={{ background: c.color }} aria-hidden="true" />
+            <span
+              className="size-2.5 rounded-full"
+              style={{ background: c.color }}
+              aria-hidden="true"
+            />
             {c.name}
           </li>
         ))}
       </ul>
 
-      <div className="flex flex-col gap-1.5" role="group" aria-label="Padukuhan">
+      <div
+        className="flex flex-col gap-1.5"
+        role="group"
+        aria-label="Padukuhan"
+      >
         {baris.map((b) => {
           const on = pdk === b.key;
           return (
@@ -68,17 +95,37 @@ export default function PadukuhanPanel({ pdk, onPick, onClose, onMinimize }) {
               onClick={() => onPick(on ? null : b.key)}
               title={b.perKategori.map((c) => `${c.name} ${c.n}`).join(" · ")}
               className={`cursor-pointer rounded-lg border-2 px-3 py-2 text-left transition-colors disabled:cursor-default disabled:opacity-45 ${
-                on ? "border-brand-dark bg-brand-soft" : "border-transparent bg-white shadow-[0_1px_5px_rgba(0,0,0,.18)] hover:bg-soft"
+                on
+                  ? "border-brand-dark bg-brand-soft"
+                  : "border-transparent bg-white shadow-[0_1px_5px_rgba(0,0,0,.18)] hover:bg-soft"
               }`}
             >
               <span className="flex items-baseline justify-between gap-2 text-[13px]">
-                <span className={on ? "font-bold text-brand-dark" : "font-medium"}>{b.label}</span>
+                <span
+                  className={on ? "font-bold text-brand-dark" : "font-medium"}
+                >
+                  {b.label}
+                </span>
                 <span className="font-bold tabular-nums">{b.total}</span>
               </span>
-              <span className="mt-1.5 flex h-2 overflow-hidden rounded-full bg-[#eef1f6]" aria-hidden="true">
-                <span className="flex h-full" style={{ width: `${Math.min(100, (b.total / terbesar) * 100)}%` }}>
+              <span
+                className="mt-1.5 flex h-2 overflow-hidden rounded-full bg-[#eef1f6]"
+                aria-hidden="true"
+              >
+                <span
+                  className="flex h-full"
+                  style={{
+                    width: `${Math.min(100, (b.total / terbesar) * 100)}%`,
+                  }}
+                >
                   {b.perKategori.map((c) =>
-                    c.n ? <span key={c.name} className="h-full" style={{ flex: c.n, background: c.color }} /> : null,
+                    c.n ? (
+                      <span
+                        key={c.name}
+                        className="h-full"
+                        style={{ flex: c.n, background: c.color }}
+                      />
+                    ) : null,
                   )}
                 </span>
               </span>
@@ -86,10 +133,6 @@ export default function PadukuhanPanel({ pdk, onPick, onClose, onMinimize }) {
           );
         })}
       </div>
-
-      <p className="mt-3 text-xs text-muted">
-        {bertanda} dari {TITIK.length} titik sudah punya padukuhan. Sisanya bisa diisi lewat dashboard admin.
-      </p>
       {pdk && (
         <button
           type="button"
