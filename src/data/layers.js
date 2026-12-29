@@ -49,21 +49,20 @@ export const LAYERS = [
     style: { color: "#2f7bff", weight: 4, opacity: 0.85 },
     satStyle: { color: "#38d9ff", weight: 4, opacity: 0.95 },
   },
-  // Peta persebaran lahan pertanian. Otomatis dinyalakan saat tab "Pertanian" dibuka.
-  // File saat ini hanya CONTOH (dummy), ganti dengan GeoJSON asli.
+  // Peta lahan sawah (per bidang). Otomatis dinyalakan saat tab "Pertanian" dibuka.
+  // Atribut tiap bidang hanya NIB dan NOP (nama kolom di GeoJSON, huruf besar/kecil bebas);
+  // klik atau arahkan kursor ke bidang untuk melihatnya.
+  // contoh: true -> file masih data CONTOH. Ganti public/geojson/lahan-sawah.geojson dengan data asli
+  // (WGS84), lalu ubah menjadi false.
   {
     id: "sawah",
     name: "Lahan Sawah",
     url: "/geojson/lahan-sawah.geojson",
     color: "#4caf50",
+    contoh: true,
+    atribut: ["NIB", "NOP"],
     style: { color: "#2e7d32", weight: 2, fill: true, fillColor: "#4caf50", fillOpacity: 0.45 },
-  },
-  {
-    id: "nonsawah",
-    name: "Lahan Nonsawah",
-    url: "/geojson/lahan-nonsawah.geojson",
-    color: "#f0b44c",
-    style: { color: "#c98a1c", weight: 2, fill: true, fillColor: "#f0b44c", fillOpacity: 0.45 },
+    satStyle: { color: "#b9f6ca", weight: 2, fill: true, fillColor: "#4caf50", fillOpacity: 0.4 },
   },
 ];
 

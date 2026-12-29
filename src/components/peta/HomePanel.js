@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { PLACES, categoryColor } from "@/data/places";
-import { KOMODITAS, LAHAN } from "@/data/pertanian";
 import { KEPENDUDUKAN } from "@/data/kependudukan";
 import { TANPA_PADUKUHAN, cocokPadukuhan } from "@/data/padukuhan";
 import { panel, panelHead, searchIcon } from "./ui";
@@ -11,7 +10,7 @@ import CategoryIcon from "./icons";
 
 // Item yang bisa dicari. type menentukan apa yang terjadi saat dipilih (ditangani PetaApp):
 //   place        -> buka detail tempat di peta
-//   pertanian    -> buka tab Pertanian (komoditas: langsung ke detail komoditasnya)
+//   pertanian    -> buka tab Pertanian (peta lahan sawah)
 //   kependudukan -> buka jendela statistik pada topik itu
 const ITEMS = [
   ...PLACES.map((p) => ({
@@ -22,22 +21,14 @@ const ITEMS = [
     cat: p.cat,
     sub: p.sub,
   })),
-  ...LAHAN.map((l) => ({
-    key: `lahan:${l.id}`,
+  {
+    key: "lahan:sawah",
     type: "pertanian",
     id: null,
-    nama: l.name,
+    nama: "Lahan Sawah",
     cat: "Pertanian",
     sub: "Lahan",
-  })),
-  ...KOMODITAS.map((k) => ({
-    key: `komoditas:${k.id}`,
-    type: "pertanian",
-    id: k.id,
-    nama: k.nama,
-    cat: "Pertanian",
-    sub: "Komoditas",
-  })),
+  },
   ...KEPENDUDUKAN.map((s) => ({
     key: `stat:${s.id}`,
     type: "kependudukan",

@@ -5,8 +5,18 @@ import { LAYERS } from "@/data/layers";
 import { BASEMAPS } from "@/data/basemaps";
 import { overlay } from "./ui";
 
-export default function Legend({ layerOn, available, onToggle, basemap, onBasemap, labelsOn, onLabels }) {
-  const isSatellite = Boolean(BASEMAPS.find((b) => b.id === basemap)?.satellite);
+export default function Legend({
+  layerOn,
+  available,
+  onToggle,
+  basemap,
+  onBasemap,
+  labelsOn,
+  onLabels,
+}) {
+  const isSatellite = Boolean(
+    BASEMAPS.find((b) => b.id === basemap)?.satellite,
+  );
   const [open, setOpen] = useState(false);
 
   return (
@@ -25,8 +35,14 @@ export default function Legend({ layerOn, available, onToggle, basemap, onBasema
       {open && (
         <div className="max-h-[60vh] w-[250px] overflow-y-auto px-[18px] pb-3.5">
           <div className="mb-2 border-b border-[#e3e7ee] pb-2.5">
-            <div className="mb-1.5 text-[11px] font-semibold text-[#0f2552]">Peta Dasar</div>
-            <div role="radiogroup" aria-label="Peta Dasar" className="flex overflow-hidden rounded-lg border border-[#cfd3da]">
+            <div className="mb-1.5 text-[11px] font-semibold text-[#0f2552]">
+              Peta Dasar
+            </div>
+            <div
+              role="radiogroup"
+              aria-label="Peta Dasar"
+              className="flex overflow-hidden rounded-lg border border-[#cfd3da]"
+            >
               {BASEMAPS.map((b) => {
                 const checked = b.id === basemap;
                 return (
@@ -37,7 +53,9 @@ export default function Legend({ layerOn, available, onToggle, basemap, onBasema
                     aria-checked={checked}
                     onClick={() => onBasemap(b.id)}
                     className={`flex-1 cursor-pointer px-2 py-1.5 text-xs ${
-                      checked ? "bg-brand text-white" : "bg-white text-[#0f2552] hover:bg-[#f1f3f7]"
+                      checked
+                        ? "bg-brand text-white"
+                        : "bg-white text-[#0f2552] hover:bg-[#f1f3f7]"
                     }`}
                   >
                     {b.name}
@@ -46,7 +64,9 @@ export default function Legend({ layerOn, available, onToggle, basemap, onBasema
               })}
             </div>
             <div className="mt-2 flex h-[26px] items-center gap-3 text-xs">
-              <span className={`flex-1 ${isSatellite ? "" : "opacity-45"}`}>Label</span>
+              <span className={`flex-1 ${isSatellite ? "" : "opacity-45"}`}>
+                Label
+              </span>
               <button
                 type="button"
                 role="switch"
@@ -66,14 +86,24 @@ export default function Legend({ layerOn, available, onToggle, basemap, onBasema
             const hasData = Boolean(available[l.id]);
             const on = Boolean(layerOn[l.id]);
             return (
-              <div key={l.id} className="flex h-[30px] items-center gap-3 text-xs">
+              <div
+                key={l.id}
+                className="flex h-[30px] items-center gap-3 text-xs"
+              >
                 <span
                   className="h-3 w-[34px] flex-none border-2"
-                  style={{ borderColor: l.color, borderStyle: l.dashed ? "dashed" : "solid" }}
+                  style={{
+                    borderColor: l.color,
+                    borderStyle: l.dashed ? "dashed" : "solid",
+                  }}
                 />
                 <span className="flex-1">
                   {l.name}
-                  {!hasData && <div className="text-[10px] text-[#888]">belum ada data</div>}
+                  {!hasData && (
+                    <div className="text-[10px] text-[#888]">
+                      belum ada data
+                    </div>
+                  )}
                 </span>
                 <button
                   type="button"

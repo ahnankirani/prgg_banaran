@@ -126,44 +126,7 @@ function kependudukan(data, _foto, _cfg, lama) {
   return { tahunan: hasil.sort((x, y) => x.tahun - y.tahun) };
 }
 
-function pertanian(data) {
-  const tahun = daftar(data.tahun, "Tahun").map((t) => angka(t, "Tahun"));
-  cek(tahun.length > 0, "Minimal ada satu tahun.");
-  cek(tahun.every((t, i) => i === 0 || t > tahun[i - 1]), "Tahun harus berurutan naik.");
-  const nilai = (v, nama) => {
-    cek(Array.isArray(v) && v.length === tahun.length, `Data ${nama} tidak lengkap.`);
-    return v.map((x, i) => angka(x, `${nama} tahun ${tahun[i]}`));
-  };
-  const lahan = (rows, judul) =>
-    daftar(rows, judul).map((r) => ({
-      key: teks(r.key, judul, true),
-      label: teks(r.label, judul, true),
-      values: nilai(r.values, r.label),
-    }));
-  const komoditas = daftar(data.komoditas, "Komoditas").map((k) => {
-    const nama = teks(k.nama, "Nama komoditas", true);
-    return {
-      id: teks(k.id, "ID komoditas", true),
-      nama,
-      lahan: k.lahan === "Sawah" ? "Sawah" : "Nonsawah",
-      produksi: angka(k.produksi, `Produksi ${nama}`),
-      musim: teks(k.musim, "Musim tanam"),
-      deskripsi: teks(k.deskripsi, "Deskripsi"),
-      values: nilai(k.values, nama),
-    };
-  });
-  unik(komoditas.map((k) => k.id), "ID komoditas");
-  unik(komoditas.map((k) => k.nama), "Nama komoditas");
-  return {
-    contoh: Boolean(data.contoh),
-    tahun,
-    sawah: lahan(data.sawah, "Lahan sawah"),
-    nonsawah: lahan(data.nonsawah, "Lahan nonsawah"),
-    komoditas,
-  };
-}
-
-const PEMERIKSA = { tempat, produk, kependudukan, pertanian };
+const PEMERIKSA = { tempat, produk, kependudukan };
 
 export function validasi(cfg, data, lama) {
   const foto = [];

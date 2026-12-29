@@ -31,3 +31,9 @@ body {
   font-family: var(--font-sans);
   line-height: 1.4;
 }
+
+/* Bidang peta (mis. lahan sawah) yang baru diklik tidak diberi kotak hitam bawaan browser;
+   atributnya sudah tampil di popup. */
+.leaflet-container path.leaflet-interactive:focus {
+  outline: none;
+}

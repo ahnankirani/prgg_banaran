@@ -19,6 +19,13 @@ const ESRI_ATTRIBUTION =
 
 export const BASEMAPS = [
   {
+    id: "esri",
+    name: "Satelit (Esri)",
+    satellite: true,
+    url: ESRI_IMAGERY,
+    options: { maxNativeZoom: 18, maxZoom: 19, attribution: ESRI_ATTRIBUTION },
+  },
+  {
     id: "osm",
     name: "OSM",
     url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -26,13 +33,6 @@ export const BASEMAPS = [
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     },
-  },
-  {
-    id: "esri",
-    name: "Satelit (Esri)",
-    satellite: true,
-    url: ESRI_IMAGERY,
-    options: { maxNativeZoom: 18, maxZoom: 19, attribution: ESRI_ATTRIBUTION },
   },
 ];
 
@@ -42,4 +42,5 @@ export const LABELS = {
   options: { maxNativeZoom: 18, maxZoom: 19, pane: "labels" },
 };
 
-export const DEFAULT_BASEMAP = "osm";
+// Peta dasar yang tampil pertama kali (id salah satu entri BASEMAPS).
+export const DEFAULT_BASEMAP = "esri";

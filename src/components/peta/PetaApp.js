@@ -11,21 +11,19 @@ import KependudukanPanel from "./KependudukanPanel";
 import PertanianPanel from "./PertanianPanel";
 import PadukuhanPanel from "./PadukuhanPanel";
 import { cocokPadukuhan } from "@/data/padukuhan";
-import StatistikModal from "@/components/statistik/StatistikModal";
 import { KEPENDUDUKAN as STAT_SUBJECTS } from "@/data/kependudukan";
 import KependudukanModal from "@/components/statistik/KependudukanModal";
-import { PERTANIAN_SUBJECTS } from "@/data/pertanian";
 import DetailPanel from "./DetailPanel";
 import HomePanel from "./HomePanel";
 import Rail from "./Rail";
 
 // Tab statistik (bukan titik di peta): isinya panel data kependudukan.
 const KEPENDUDUKAN = "Kependudukan";
-// Tab Pertanian: lahan sawah & nonsawah ditampilkan sebagai lapisan peta (bukan titik), plus komoditas & statistik.
+// Tab Pertanian: lahan sawah ditampilkan sebagai lapisan peta (bukan titik); atributnya NIB & NOP.
 const PERTANIAN = "Pertanian";
 // Tab Padukuhan: rekap jumlah titik per padukuhan; memilih satu padukuhan menyaring titik di peta.
 const PADUKUHAN_TAB = "Padukuhan";
-const LAHAN_LAYERS = ["sawah", "nonsawah"];
+const LAHAN_LAYERS = ["sawah"];
 const NO_FOCUS = [];
 // Urutan menu sidebar & rel ikon. marker = filter titik di peta (boleh banyak); special = membuka panel data.
 const MENU = [
@@ -36,7 +34,6 @@ const MENU = [
   { name: PERTANIAN, kind: "special" },
   { name: KEPENDUDUKAN, kind: "special" },
 ];
-const PERTANIAN_DEFAULT_SELECTED = ["luas:sawah", "luas:nonsawah"];
 
 export default function PetaApp() {
   const [cat, setCat] = useState(null);
@@ -44,13 +41,11 @@ export default function PetaApp() {
   const [selectedId, setSelectedId] = useState(null);
   const [pdk, setPdk] = useState(null); // filter padukuhan: null = semua, atau label padukuhan / penanda "belum ditentukan"
   const [statId, setStatId] = useState(null); // topik statistik yang sedang dibuka (jendela besar)
-  const [pertStatOpen, setPertStatOpen] = useState(false); // dashboard statistik luas lahan pertanian
-  const [pertInit, setPertInit] = useState({ id: null, n: 0 }); // komoditas yang dibuka dari pencarian (n = pemicu remount)
   const [layerOn, setLayerOn] = useState({});
   const [available, setAvailable] = useState({});
   const mainRef = useRef(null);
   const { mode: fsMode, toggle: toggleFullscreen } = useFullscreen(mainRef, {
-    blocked: Boolean(statId) || pertStatOpen,
+    blocked: Boolean(statId),
   });
   const [basemap, setBasemap] = useState(DEFAULT_BASEMAP);
   const [labelsOn, setLabelsOn] = useState(true);
@@ -110,8 +105,8 @@ export default function PetaApp() {
   const panelKey = selectedId ? "d:" + selectedId : cat ? "c:" + cat : "home";
   const panelHidden = hiddenFor === panelKey;
 
-  // Lapisan lahan sawah/nonsawah menyala otomatis hanya saat tab Pertanian terbuka.
-  const setLahan = useCallback((on) => setLayerOn((s) => ({ ...s, sawah: on, nonsawah: on })), []);
+  // Lapisan lahan sawah menyala otomatis hanya saat tab Pertanian terbuka.
+  const setLahan = useCallback((on) => setLayerOn((s) => ({ ...s, sawah: on })), []);
 
   // Kategori marker: multi-pilihan. Pertanian/Kependudukan membuka panelnya sendiri (tunggal) tanpa menghapus pilihan marker.
   const toggleMarkerCat = (name) => {
@@ -150,7 +145,6 @@ export default function PetaApp() {
       setSelectedId(null);
       setCats([]);
       if (item.type === "pertanian") {
-        setPertInit((p) => ({ id: item.id, n: p.n + 1 }));
         setCat(PERTANIAN);
         setLahan(true);
       } else {
@@ -186,7 +180,6 @@ export default function PetaApp() {
     else if (target === "search") mainRef.current?.querySelector("aside input")?.focus();
   }, [panelHidden]);
   const closeStat = useCallback(() => setStatId(null), []);
-  const closePertStat = useCallback(() => setPertStatOpen(false), []);
 
   return (
     <main
@@ -249,12 +242,9 @@ export default function PetaApp() {
         {cat === KEPENDUDUKAN && !selected && <KependudukanPanel onClose={closeCat} onMinimize={minimizePanel} onOpen={setStatId} />}
         {cat === PERTANIAN && !selected && (
           <PertanianPanel
-            key={pertInit.n}
-            initialKomoditasId={pertInit.id}
             layerOn={layerOn}
             available={available}
             onToggleLayer={(id) => setLayerOn((s) => ({ ...s, [id]: !s[id] }))}
-            onOpenStat={() => setPertStatOpen(true)}
             onClose={closeCat}
             onMinimize={minimizePanel}
           />
@@ -273,14 +263,6 @@ export default function PetaApp() {
       </div>
 
       {statId && <KependudukanModal key={statId} initialId={statId} onClose={closeStat} />}
-      {pertStatOpen && (
-        <StatistikModal
-          subjects={PERTANIAN_SUBJECTS}
-          defaultSelected={PERTANIAN_DEFAULT_SELECTED}
-          label="Statistik luas lahan pertanian"
-          onClose={closePertStat}
-        />
-      )}
     </main>
   );
 }

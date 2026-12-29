@@ -5,5 +5,4 @@ export const DATASETS = {
   fasum: { label: "Fasilitas Umum", file: "fasum.json", jenis: "tempat", prefix: "FU" },
   produk: { label: "Produk Unggulan", file: "produk.json", jenis: "produk" },
   kependudukan: { label: "Kependudukan", file: "kependudukan.json", jenis: "kependudukan" },
-  pertanian: { label: "Pertanian", file: "pertanian.json", jenis: "pertanian" },
 };

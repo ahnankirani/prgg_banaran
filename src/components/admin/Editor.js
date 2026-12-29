@@ -4,12 +4,11 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { FiSave } from "react-icons/fi";
 import { simpanData } from "@/app/admin/actions";
 import KependudukanForm from "./KependudukanForm";
-import PertanianForm from "./PertanianForm";
 import ProdukForm from "./ProdukForm";
 import TempatForm from "./TempatForm";
 import { btnUtama, kartu } from "./ui";
 
-const FORM = { tempat: TempatForm, produk: ProdukForm, kependudukan: KependudukanForm, pertanian: PertanianForm };
+const FORM = { tempat: TempatForm, produk: ProdukForm, kependudukan: KependudukanForm };
 const BATAS_KIRIM = 3_500_000; // di bawah batas request hosting
 
 export default function Editor({ nama, jenis, awal, versiAwal }) {

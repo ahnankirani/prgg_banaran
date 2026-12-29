@@ -10,6 +10,26 @@ import { overlay } from "./ui";
 
 const CENTER = [-7.96, 110.22];
 
+// Kartu kecil berisi atribut bidang (mis. NIB & NOP). Dibuat dengan elemen DOM + textContent
+// (bukan string HTML) agar isi GeoJSON tidak pernah dianggap sebagai HTML.
+function kartuAtribut(layer, props) {
+  const kartu = document.createElement("div");
+  const judul = document.createElement("strong");
+  judul.textContent = layer.name;
+  kartu.append(judul);
+  layer.atribut.forEach((nama) => {
+    // Nama kolom di file bisa "NIB", "nib", dsb.
+    const kolom = Object.keys(props).find((k) => k.toUpperCase() === nama);
+    const nilai = kolom == null ? null : String(props[kolom] ?? "").trim();
+    const baris = document.createElement("div");
+    const label = document.createElement("b");
+    label.textContent = `${nama}: `;
+    baris.append(label, document.createTextNode(nilai || "-"));
+    kartu.append(baris);
+  });
+  return kartu;
+}
+
 // Pin dibuat dengan inline style karena HTML-nya dirender oleh Leaflet, bukan React.
 function pinIcon(L, color, active) {
   const style = [
@@ -154,6 +174,16 @@ export default function MapView({ fullscreen = false, onToggleFullscreen, places
             style: ctx.sat ? (layer.satStyle ?? layer.style) : layer.style,
             onEachFeature: (feature, lyr) => {
               const props = feature.properties ?? {};
+              if (layer.atribut) {
+                // Bidang dengan atribut (mis. NIB & NOP lahan sawah): tampil saat kursor di atasnya, dan menetap saat diklik.
+                const tooltip = () => lyr.bindTooltip(kartuAtribut(layer, props), { sticky: true });
+                tooltip();
+                lyr.bindPopup(kartuAtribut(layer, props));
+                // Selama popup terbuka, tooltip disingkirkan agar isinya tidak muncul dobel.
+                lyr.on("popupopen", () => lyr.unbindTooltip());
+                lyr.on("popupclose", tooltip);
+                return;
+              }
               const key = NAME_PROPS.find((k) => props[k]);
               if (key) lyr.bindTooltip(String(props[key]), { sticky: true });
             },
