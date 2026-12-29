@@ -10,7 +10,7 @@ export const metadata = {
 export default function PetaPage() {
   return (
     <div className="flex flex-1 flex-col font-serif">
-      <Header compact />
+      <Header />
       <PetaApp />
       <Footer flush />
     </div>

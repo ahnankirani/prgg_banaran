@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { KEPENDUDUKAN, KEPENDUDUKAN_SUMBER, KEPENDUDUKAN_TAHUN } from "@/data/kependudukan";
+import { KEPENDUDUKAN_TAHUN, KEPENDUDUKAN_TAHUNAN } from "@/data/kependudukan";
 import BarChart from "./BarChart";
 
 const fmt = (n) => n.toLocaleString("id-ID");
@@ -53,7 +53,7 @@ function InfoTable({ subject }) {
   );
 }
 
-function BarSubject({ subject, view }) {
+function BarSubject({ subject, view, tahun }) {
   const [measureKey, setMeasureKey] = useState(subject.measures[0].key);
   const measure = subject.measures.find((m) => m.key === measureKey) ?? subject.measures[0];
   const items = subject.labels.map((label, i) => ({ label: label.replace(/^Padukuhan\s+/, ""), value: measure.values[i] ?? 0 }));
@@ -67,7 +67,7 @@ function BarSubject({ subject, view }) {
           <div className="text-sm text-slate-500">{/^(total|jumlah)/i.test(measure.label) ? measure.label : `Total ${measure.label}`}</div>
           <div className="mt-2 text-3xl font-bold text-brand-dark">{fmt(sum(measure.values))}</div>
           <div className="mt-2 text-xs text-slate-400">
-            {subject.unit} • {KEPENDUDUKAN_TAHUN}
+            {subject.unit} • {tahun}
           </div>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white px-5 py-4">
@@ -149,9 +149,11 @@ function BarSubject({ subject, view }) {
   );
 }
 
-// Jendela statistik kependudukan (potret satu tahun, bukan tren). Dibuka dari panel Kependudukan di halaman Peta.
+// Jendela statistik kependudukan (potret per tahun, tahunnya bisa dipilih). Dibuka dari panel Kependudukan di halaman Peta.
 export default function KependudukanModal({ initialId, onClose }) {
-  const [subjectId, setSubjectId] = useState(initialId ?? KEPENDUDUKAN[0].id);
+  const [tahun, setTahun] = useState(KEPENDUDUKAN_TAHUN);
+  const data = KEPENDUDUKAN_TAHUNAN.find((t) => t.tahun === tahun);
+  const [subjectId, setSubjectId] = useState(initialId ?? data.subjects[0].id);
   const [view, setView] = useState("grafik");
 
   useEffect(() => {
@@ -160,7 +162,7 @@ export default function KependudukanModal({ initialId, onClose }) {
     return () => document.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const subject = KEPENDUDUKAN.find((s) => s.id === subjectId) ?? KEPENDUDUKAN[0];
+  const subject = data.subjects.find((s) => s.id === subjectId) ?? data.subjects[0];
 
   const toggleBtn = (id, text, icon) => (
     <button
@@ -200,7 +202,7 @@ export default function KependudukanModal({ initialId, onClose }) {
           <aside className="h-fit overflow-hidden rounded-2xl border border-slate-200 bg-white">
             <div className="bg-brand px-5 py-3.5 text-lg font-bold text-white">Subjek Statistik</div>
             <ul className="flex gap-1 overflow-x-auto p-2.5 lg:block lg:space-y-1 lg:overflow-visible">
-              {KEPENDUDUKAN.map((s) => (
+              {data.subjects.map((s) => (
                 <li key={s.id} className="flex-none">
                   <button
                     type="button"
@@ -222,19 +224,35 @@ export default function KependudukanModal({ initialId, onClose }) {
               <div>
                 <h2 className="text-2xl font-bold text-slate-900">{subject.title}</h2>
                 <p className="mt-1 text-xs text-slate-500">
-                  {KEPENDUDUKAN_SUMBER}
+                  {data.sumber}
                 </p>
               </div>
-              {subject.kind === "bar" && (
-                <div className="flex gap-1 rounded-xl border border-slate-200 bg-white p-1">
-                  {toggleBtn("grafik", "Grafik", <ChartIcon />)}
-                  {toggleBtn("tabel", "Tabel", <GridIcon />)}
-                </div>
-              )}
+              <div className="flex flex-wrap items-center gap-3">
+                <label className="flex items-center gap-2 text-sm font-semibold text-slate-600">
+                  Tahun
+                  <select
+                    value={tahun}
+                    onChange={(e) => setTahun(Number(e.target.value))}
+                    className="cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-2"
+                  >
+                    {KEPENDUDUKAN_TAHUNAN.map((t) => (
+                      <option key={t.tahun} value={t.tahun}>
+                        {t.tahun}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {subject.kind === "bar" && (
+                  <div className="flex gap-1 rounded-xl border border-slate-200 bg-white p-1">
+                    {toggleBtn("grafik", "Grafik", <ChartIcon />)}
+                    {toggleBtn("tabel", "Tabel", <GridIcon />)}
+                  </div>
+                )}
+              </div>
             </div>
 
             {subject.kind === "bar" ? (
-              <BarSubject key={subject.id} subject={subject} view={view} />
+              <BarSubject key={`${tahun}-${subject.id}`} subject={subject} view={view} tahun={tahun} />
             ) : (
               <InfoTable subject={subject} />
             )}

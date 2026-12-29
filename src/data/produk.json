@@ -1,0 +1,26 @@
+[
+  {
+    "kategori": "Wisata",
+    "nama": "Pantai Trisik",
+    "img": "pantai-trisik.jpg",
+    "deskripsi": "Pantai Trisik terletak di arah tenggara Kulon Progo tepatnya di Banaran, Galur. Pantai Trisik merupakan pantai yang landai berupa hamparan pasir hitam."
+  },
+  {
+    "kategori": "Pertanian",
+    "nama": "Konservasi Mangrove",
+    "img": "mangrove.jpg",
+    "deskripsi": "Kawasan konservasi mangrove Banaran terletak di Kalurahan/Desa Banaran, Kapanewon Galur, Kabupaten Kulon Progo, di sekitar wilayah muara Sungai Progo"
+  },
+  {
+    "kategori": "Ekonomi Kreatif",
+    "nama": "Lele Asap",
+    "img": "lele-asap.jpg",
+    "deskripsi": "Kampung Lele Asap Banaran adalah sentra kuliner tradisional dan wisata olahan lele asap yang terletak di Padukuhan Jati, Kalurahan Banaran, Kapanewon Galur"
+  },
+  {
+    "kategori": "Ekonomi Kreatif",
+    "nama": "Batik Tulis",
+    "img": null,
+    "deskripsi": "Batik Tulis Banaran merupakan salah satu produk kerajinan batik khas yang berkembang di Dusun Banaran, Kalurahan Banaran, Kapanewon Galur, Kabupaten Kulon Progo,"
+  }
+]

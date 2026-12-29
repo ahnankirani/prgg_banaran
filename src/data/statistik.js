@@ -1,9 +1,10 @@
 // Konstanta bersama untuk jendela statistik deret waktu (dipakai data Pertanian).
-// Data kependudukan asli ada di data/kependudukan.js. Angka deret waktu Pertanian masih DUMMY.
+// Tahun dan penanda data contoh diatur di pertanian.json (lewat dashboard /admin).
+import pertanian from "./pertanian.json";
 
-export const STATISTIK_DUMMY = true;
+export const STATISTIK_DUMMY = pertanian.contoh;
 
-export const YEARS = [2021, 2022, 2023, 2024, 2025, 2026];
+export const YEARS = pertanian.tahun;
 
 // ID khusus untuk tampilan "Statistik" yang menampilkan semua topik sekaligus.
 export const ALL_ID = "semua";
